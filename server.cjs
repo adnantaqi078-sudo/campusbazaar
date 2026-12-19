@@ -59,7 +59,7 @@ async function handle(req, res) {
     let body = '';
     for await (const chunk of req) {
       body += chunk.toString();
-      if (body.length > 1500000) return reply(res, 413, { error: 'Photo is too large.' });
+      if (body.length > 5700000) return reply(res, 413, { error: 'Photo is too large.' });
     }
 
     let input;
