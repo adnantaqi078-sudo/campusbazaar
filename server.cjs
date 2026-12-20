@@ -72,6 +72,7 @@ async function handle(req, res) {
   }
 
   if (pathname === '/api/listings' && req.method === 'POST') {
+    console.log('Listing upload received');
     let body = '';
     for await (const chunk of req) {
       body += chunk.toString();
