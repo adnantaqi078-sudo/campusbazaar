@@ -35,7 +35,10 @@ async function saveListing(listing) {
     },
     body: JSON.stringify(listing)
   });
-  if (!res.ok) throw new Error('Failed to save listing to Supabase');
+if (!res.ok) {
+  const error = await res.text();
+  console.error('Supabase error:', res.status, error);
+  throw new Error('Failed to save listing to Supabase');
 }
 
 function reply(res, status, value) {
