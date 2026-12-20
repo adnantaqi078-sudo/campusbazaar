@@ -21,9 +21,19 @@ async function readListings() {
     }
   });
   if (!res.ok) throw new Error('Failed to load listings from Supabase');
-  return res.json();
-}
+ const text = await res.text();
 
+try {
+  return JSON.parse(text);
+} catch {
+  console.error(
+    'Expected JSON. Status:',
+    res.status,
+    'Content-Type:',
+    res.headers.get('content-type')
+  );
+  throw new Error('Supabase returned a non-JSON response');
+}
 async function saveListing(listing) {
   const res = await fetch(`${supabaseUrl}/rest/v1/listings`, {
     method: 'POST',
