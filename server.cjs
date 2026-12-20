@@ -95,16 +95,17 @@ async function handle(req, res) {
       return reply(res, 400, { error: 'Choose a JPG, PNG, WebP, GIF or AVIF photo.' });
     }
 
-    const listing = {
-      id: crypto.randomUUID(),
-      title: input.title.trim().slice(0, 70),
-      price: input.price,
-      category: input.category,
-      condition: input.condition,
-      seller: input.seller.trim().slice(0, 40),
-      location: input.location.trim().slice(0, 60),
-      image
-    };
+   const listing = {
+  id: crypto.randomUUID(),
+  title: input.title.trim().slice(0, 70),
+  price: input.price,
+  category: input.category,
+  condition: input.condition,
+  seller: input.seller.trim().slice(0, 40),
+  location: input.location.trim().slice(0, 60),
+  image,
+  createdAt: new Date().toISOString()
+};
 
     await saveListing(listing);
     return reply(res, 201, listing);
