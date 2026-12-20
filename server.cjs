@@ -14,7 +14,7 @@ const categories = [
 ];
 
 async function readListings() {
-  const res = await fetch(`${supabaseUrl}/rest/v1/listings?select=*&order=createdAt.desc`, {
+  const res = await fetch(`${supabaseUrl}/rest/v1/listings?select=*`, {
     headers: {
       apikey: supabaseKey,
       Authorization: `Bearer ${supabaseKey}`
@@ -102,8 +102,7 @@ async function handle(req, res) {
       condition: input.condition,
       seller: input.seller.trim().slice(0, 40),
       location: input.location.trim().slice(0, 60),
-      image,
-      createdAt: new Date().toISOString()
+      image
     };
 
     await saveListing(listing);
