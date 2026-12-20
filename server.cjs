@@ -34,6 +34,8 @@ try {
   );
   throw new Error('Supabase returned a non-JSON response');
 }
+}
+
 async function saveListing(listing) {
   const res = await fetch(`${supabaseUrl}/rest/v1/listings`, {
     method: 'POST',
